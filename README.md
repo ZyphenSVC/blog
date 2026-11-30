@@ -18,6 +18,10 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 In development, the server watches blog posts and lecture notes and refreshes the browser when their generated content changes.
 
+## MurderKernel research links
+
+The Writing page and the homepage’s Recent writing section share a date-sorted feed. Entries labeled **MurderKernel Labs** open the original article on murderkernel.com. The MK repository’s **Sync portfolio research links** workflow maintains `content/murderkernel-articles.json` after publishing, including additions, revisions and removals. Personal posts continue to come from `content/posts/`.
+
 ## Production HTTP security
 
 Cloudflare serves assets directly and sends application requests to the OpenNext Worker. The global rule in `public/_headers` protects both paths. The custom `worker.js` entry imports the global rule, issues a random nonce per request and forwards the policy to Next.js before rendering. The theme and homepage intro explicitly receive that nonce. Keep deploying the OpenNext build using the repository’s Wrangler configuration. [Workers Static Assets headers](https://developers.cloudflare.com/workers/static-assets/headers/) · [OpenNext custom Worker](https://opennext.js.org/cloudflare/howtos/custom-worker)

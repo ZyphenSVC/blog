@@ -38,7 +38,7 @@ test("content version detects posts and notes, ignores unchanged output, and rej
     assert.equal(await getDevContentVersion(), null);
   } finally {
     process.chdir(previousCwd);
-    if (previousEnvironment === undefined) delete process.env.NODE_ENV;
+    if (previousEnvironment === undefined) Reflect.deleteProperty(process.env, "NODE_ENV");
     else Object.assign(process.env, { NODE_ENV: previousEnvironment });
     await rm(root, { recursive: true, force: true });
   }
