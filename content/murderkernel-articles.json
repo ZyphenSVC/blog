@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "slug": "one-iris-two-keys",
+    "title": "One iris, two keys",
+    "description": "If two accounts use the same iris, what does a leaked key from one reveal about the other? A three-bit example introduces reusable fuzzy extractors.",
+    "date": "2026-11-30",
+    "tags": [
+      "cryptography",
+      "biometrics",
+      "fuzzy extractors"
+    ]
+  },
+  {
+    "slug": "ckks-inference",
+    "title": "When does CKKS change a prediction?",
+    "description": "A two-input yes or no classifier lets us measure when CKKS changes a prediction and what an extra encrypted multiplication costs.",
+    "date": "2026-11-25",
+    "tags": [
+      "CKKS",
+      "encrypted inference",
+      "benchmarking"
+    ]
+  }
+]
