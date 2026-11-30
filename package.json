@@ -16,9 +16,8 @@
   "dependencies": {
     "fast-glob": "^3.3.3",
     "gray-matter": "^4.0.3",
-    "katex": "^0.16.45",
-    "next": "16.2.6",
-    "next-mdx-remote": "^6.0.0",
+    "katex": "^0.19.1",
+    "next": "16.4.6",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "reading-time": "^1.5.0",
@@ -31,7 +30,7 @@
     "unified": "^11.0.5"
   },
   "devDependencies": {
-    "@opennextjs/cloudflare": "^1.19.11",
+    "@opennextjs/cloudflare": "^1.20.19",
     "@tailwindcss/postcss": "^4",
     "@tailwindcss/typography": "^0.5.19",
     "@types/node": "^20",
@@ -39,11 +38,11 @@
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
-    "eslint-config-next": "16.2.6",
-    "sharp": "^0.34.5",
+    "eslint-config-next": "16.4.6",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
     "tsx": "^4.22.3",
     "typescript": "^5",
-    "wrangler": "^4.93.0"
+    "wrangler": "^4.169.0"
   }
 }
