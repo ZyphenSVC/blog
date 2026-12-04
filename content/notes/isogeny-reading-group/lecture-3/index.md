@@ -3,7 +3,7 @@ title: "Lecture 3: Algebraic Geometry I"
 date: "YYYY-MM-DD"
 description: "Affine and projective varieties, coordinate rings, function fields, and morphisms for the Isogeny Reading Group."
 tags: [isogenies, elliptic-curves, algebraic-geometry, affine-varieties]
-draft: true
+draft: false
 ---
 
 # Introduction
