@@ -164,6 +164,8 @@ article { min-width: 0; overflow-wrap: anywhere; }
 .tags { display: flex; flex-wrap: wrap; gap: .2rem .8rem; color: var(--muted); font-size: .85rem; margin-top: .65rem; }
 .tags span { overflow-wrap: anywhere; }
 .experience-image { width: 80px; height: 72px; flex-shrink: 0; object-fit: contain; border-radius: .3rem; }
+:root:not([data-theme="light"]) .experience-image-light,
+[data-theme="light"] .experience-image-dark { display: none; }
 .page-content { padding-block: clamp(2.5rem, 6vw, 4.5rem) 3.5rem; }
 .page-heading { margin-bottom: 1.75rem; }
 .page-heading h1 { margin-bottom: .75rem; }

@@ -65,13 +65,14 @@ const projects = [
     href: "/research",
   },
   {
-    title: "Graph Theory Route Mapping",
+    title: "EulerNav",
     type: "Algorithms / Java",
     status: "Archived",
     description:
-      "A Java route-mapping application using Dijkstra’s algorithm, Eulerian circuit logic, and Open Maps API calls for pathfinding and traversal modeling.",
-    stack: ["Java", "Graph Theory", "Dijkstra", "Open Maps API"],
-    href: "/projects/graph-theory",
+      "A Java app for planning walks on street maps. It uses Dijkstra’s algorithm to find shortest paths and Eulerian circuits to model loops that cover each street segment once.",
+    stack: ["Java", "Graph Theory", "Dijkstra", "Eulerian Circuits", "OpenStreetMap"],
+    href: "/blog/2022/04/24/applied-combinatorics/10/26",
+    linkLabel: "Read project notes",
   },
 ];
 
@@ -89,7 +90,7 @@ export default function ProjectsPage() {
             <h2>{project.title}</h2>
             <p>{project.description}</p>
             <div className="tags">{project.stack.map((item) => <span key={item}>#{item.toLowerCase().replaceAll(" ", "-")}</span>)}</div>
-            <Link href={project.href} className="card-link">View project →</Link>
+            <Link href={project.href} className="card-link">{project.linkLabel ?? "View project"} →</Link>
           </article>
         ))}
       </div>

@@ -46,20 +46,36 @@ export const academicTalks = [
 // The two 2023 seminar citations in the CV refer to the named talks above.
 // Keep each presentation once, as confirmed by the portfolio owner.
 
-const noelo = {
+const noelo = (details: { description: string; highlights: string[]; tags: string[] }) => ({
   org: "Noelo Lab, University of Georgia",
   href: "https://noelo.org/",
-  date: "January 2026 — Present",
+  image: {
+    src: "/media/noelo/wordmark.png",
+    darkSrc: "/media/noelo/wordmark-rev.png",
+    alt: "",
+    width: 640,
+    height: 160,
+  },
+  role: "Graduate Researcher",
+  get date() {
+    return Date.now() < Date.parse("2027-01-01T00:00:00-05:00")
+      ? "Starting January 2027"
+      : "January 2027 — Present";
+  },
   location: "Athens, GA",
-};
+  ...details,
+});
 
 export const researchExperience = [
-  {
-    ...noelo,
-    role: "Graduate Researcher",
-    description: "TBD.",
-    tags: ["#information-theory", "#type-theory", "#program-analysis", "#reverse-engineering"],
-  },
+  noelo({
+    description: "Study information loss and semantic preservation in program decompilation.",
+    highlights: [
+      "Use entropy to model how much information about the source code survives compilation and decompilation.",
+      "Distinguish information removed by the compiler from information the decompiler overlooks in the binary.",
+      "Apply type theory to study when mappings between source code, binaries, and decompiled code preserve program behavior.",
+    ],
+    tags: ["#information-theory", "#type-theory", "#decompilation", "#program-semantics"],
+  }),
   {
     org: "Small Satellite Research Lab, University of Georgia",
     image: { src: "/media/ssrl.webp", alt: "", width: 320, height: 144 },
@@ -116,18 +132,20 @@ export const researchExperience = [
     role: "Research Project Developer",
     date: "August 2021 — December 2021",
     location: "Atlanta, GA",
-    description: "Built a graph theory route-mapping application in Java using Dijkstra’s algorithm, Eulerian circuit logic, and Open Maps API calls for real-world pathfinding and traversal modeling.",
+    description: "Built EulerNav, a Java route planner that uses Dijkstra’s algorithm to find shortest paths and Eulerian circuits to model walks without retracing street segments.",
     tags: ["#graph-theory", "#dijkstra", "#java", "#pathfinding"],
   },
 ];
 
 export const workExperience = [
-  {
-    ...noelo,
-    role: "Graduate Researcher",
-    description: "TBD.",
-    tags: ["#information-theory", "#type-theory", "#program-analysis", "#reverse-engineering"],
-  },
+  noelo({
+    description: "Investigate whether software enforces its documented security policies.",
+    highlights: [
+      "Compare source code, compiled binaries, and decompiler output to trace how a program implements security checks.",
+      "Identify and report discrepancies between policy requirements and observed software behavior.",
+    ],
+    tags: ["#software-security", "#program-analysis", "#reverse-engineering"],
+  }),
   {
     org: "Athens Micro",
     role: "Solutions Engineer",
