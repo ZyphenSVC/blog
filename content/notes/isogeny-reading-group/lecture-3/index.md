@@ -3,7 +3,7 @@ title: "Lecture 3: Algebraic Geometry I"
 date: "2026-12-04"
 description: "Affine and projective varieties, coordinate rings, function fields, and morphisms for the Isogeny Reading Group."
 tags: [isogenies, elliptic-curves, algebraic-geometry, affine-varieties]
-draft: false
+draft: true
 ---
 
 # Introduction
@@ -66,12 +66,12 @@ At $x=1$ our equation becomes $y^2=3$. This gives two points $(1,\pm\sqrt 3)$ ov
 To find $E(\mathbb F_5)$, we can try all five choices for $x$.
 
 | $x$ | $x^3+x+1$ in $\mathbb F_5$ | Possible $y$ in $\mathbb F_5$ |
-| --- | --- | --- |
-| $0$ | $1$ | $1,4$ |
-| $1$ | $3$ | None |
-| $2$ | $1$ | $1,4$ |
-| $3$ | $1$ | $1,4$ |
-| $4$ | $4$ | $2,3$ |
+| --- | -------------------------- | ----------------------------- |
+| $0$ | $1$                        | $1,4$                         |
+| $1$ | $3$                        | None                          |
+| $2$ | $1$                        | $1,4$                         |
+| $3$ | $1$                        | $1,4$                         |
+| $4$ | $4$                        | $2,3$                         |
 
 There are eight $\mathbb F_5$-rational affine points.
 :::
@@ -209,6 +209,7 @@ For a plane curve whose vanishing ideal is $(F)$, the criterion says that at lea
 $$
 F_x(P)u+F_y(P)v=0.
 $$
+
 :::
 
 :::example Checking smoothness of $E$
@@ -375,4 +376,4 @@ Since $2^{-1}=3$, the affine coordinates are $(4,2)$, which satisfy $2^2=4^3+4+1
 
 ## Reading
 
-Joseph H. Silverman, *The Arithmetic of Elliptic Curves*, second edition, Chapter I, §§1–3, pp. 1–13. [Algebraic Varieties](https://link.springer.com/chapter/10.1007/978-0-387-09494-6_1)
+Joseph H. Silverman, _The Arithmetic of Elliptic Curves_, second edition, Chapter I, §§1–3, pp. 1–13. [Algebraic Varieties](https://link.springer.com/chapter/10.1007/978-0-387-09494-6_1)

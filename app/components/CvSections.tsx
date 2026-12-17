@@ -83,14 +83,16 @@ export function SkillsSection() {
   );
 }
 
-export function CourseworkSection() {
-  const terms = [...new Set(coursework.map((course) => course.term))].reverse();
+function CourseworkGroup({ id, title, courses }: (typeof coursework)[number]) {
+  const terms = [...new Set(courses.map((course) => course.term))].reverse();
+  const firstYear = terms.at(-1)?.slice(-4);
+  const lastYear = terms[0].slice(-4);
   return (
-    <section className="portfolio-section" id="coursework" aria-labelledby="coursework-title">
+    <section className="portfolio-section" id={id} aria-labelledby={`${id}-title`}>
       <Reveal>
         <div className="section-heading">
-          <h2 className="section-title" id="coursework-title"><Icon name="book" />Coursework</h2>
-          <span className="section-count">{coursework.length} courses · 2022–2026</span>
+          <h2 className="section-title" id={`${id}-title`}><Icon name="book" />{title}</h2>
+          <span className="section-count">{courses.length} courses · {firstYear === lastYear ? lastYear : `${firstYear}–${lastYear}`}</span>
         </div>
       </Reveal>
       <div className="coursework-grid">
@@ -99,10 +101,13 @@ export function CourseworkSection() {
             <section className="course-term" aria-label={term}>
               <h3>{term}</h3>
               <ul>
-                {coursework.filter((course) => course.term === term).map((course) => (
+                {courses.filter((course) => course.term === term).map((course) => (
                   <li key={course.code} className="course-entry">
                     <span className="course-code">{course.code}</span>
-                    <span>{course.title}{course.audited && <span className="audit-badge">Audit</span>}</span>
+                    <span>
+                      {course.href ? <a href={course.href}>{course.title} ↗</a> : course.title}
+                      {course.audited && <span className="audit-badge">Audit</span>}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -111,5 +116,13 @@ export function CourseworkSection() {
         ))}
       </div>
     </section>
+  );
+}
+
+export function CourseworkSection() {
+  return (
+    <div id="coursework" className="scroll-mt-4">
+      {coursework.map((group) => <CourseworkGroup key={group.id} {...group} />)}
+    </div>
   );
 }

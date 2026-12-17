@@ -5,7 +5,7 @@ export type ExperienceCardProps = {
   href?: string;
   role: string;
   date: string;
-  location: string;
+  location?: string;
   description: string;
   tags: string[];
   highlights?: string[];
@@ -15,7 +15,7 @@ export type ExperienceCardProps = {
 export function ExperienceCard({ org, href, role, date, location, description, tags, highlights, image }: ExperienceCardProps) {
   const header = (
     <>
-      <div className="experience-meta"><span>{date}</span><span>{location}</span></div>
+      <div className="experience-meta"><span>{date}</span>{location && <span>{location}</span>}</div>
       <div className="experience-heading">
         <div><h3>{role}</h3><p className="experience-org">{href ? <a href={href}>{org}</a> : org}</p></div>
         {image && <Image {...image} alt={image.alt} className="experience-image" sizes="80px" />}

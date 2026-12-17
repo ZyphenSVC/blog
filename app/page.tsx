@@ -46,9 +46,8 @@ export default async function Home() {
           <div className="intro-copy fade-in">
             <p className="intro-role">Security researcher</p>
             <h1 id="intro-title" className="reveal-text">Sriaditya Vedantam</h1>
-            <p>I work across cryptography, mathematics, and systems engineering.</p>
-            <p>Interested in algebraic geometry, post-quantum cryptography, and homomorphic encryption.</p>
-            <p>I write about research, build software, and study privacy-preserving machine learning at the University of Georgia.</p>
+            <p>I write about research, build software, and study cryptography at the University of Georgia.</p>
+            <p>Interested in full homomorphic encryption, privacy preserving machine learning, and post-quantum cryptography.</p>
             <div className="intro-links">
               <Link href="/media/resume.pdf"><Icon name="download" />Resume</Link>
               <Link href="/media/cv.pdf"><Icon name="document" />Curriculum Vitae</Link>
@@ -330,6 +329,16 @@ export default async function Home() {
             titleBottom="Honors"
             items={[
               {
+                org: "CSAW CTF",
+                href: "https://ctftime.org/event/3410/",
+                role: "North American Finalist",
+                date: "2026",
+                location: "The Hack Pack",
+                description:
+                  "The Hack Pack placed 5th among 505 teams in the international qualification round. We finished 9th in North America and 17th overall in the finals.",
+                tags: ["#cybersecurity", "#ctf", "#csaw"],
+              },
+              {
                 org: "Kossack Exam",
                 role: "Third Place Award",
                 date: "2023",
@@ -344,7 +353,7 @@ export default async function Home() {
                 date: "2020 - 2022",
                 location: "Georgia",
                 description:
-                  "Finished first in Georgia and Top 30 nationally as a Platinum Division semifinalist.",
+                  "Placed first in Georgia and in the national top 30 for three consecutive seasons in the Open Division’s Platinum tier.",
                 tags: ["#cybersecurity", "#cyberpatriot", "#competition"],
               },
               {
@@ -353,7 +362,7 @@ export default async function Home() {
                 date: "2021",
                 location: "United States",
                 description:
-                  "Ranked 51st among more than 3,000 qualifiers and more than 10,000 competitors; awarded a $3,000 scholarship.",
+                  "Ranked 2nd in Georgia and 51st nationally among 3,277 qualifying competitors, earning a $3,000 scholarship.",
                 tags: ["#cybersecurity", "#scholarship", "#national-cyber-scholar"],
               },
               {
@@ -364,6 +373,15 @@ export default async function Home() {
                 description:
                   "Placed seventh nationally in 2021 and eighth nationally in 2022 while representing Georgia in Management Information Systems case study competitions.",
                 tags: ["#mis", "#case-study", "#national-finalist"],
+              },
+              {
+                org: "National Cyber League",
+                role: "Three Consecutive Top 1% Finishes",
+                date: "2020–2021",
+                location: "Individual Competition",
+                description:
+                  "Placed 38th of 6,013 in Fall 2020, 29th of 4,180 in Spring 2021, and 48th of 6,481 in Fall 2021.",
+                tags: ["#cybersecurity", "#ncl", "#individual"],
               },
             ]}
           />

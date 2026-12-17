@@ -2,8 +2,19 @@
 // Existing portfolio-only roles and certification plans remain on the homepage.
 export const academicTalks = [
   {
+    title: "Homomorphic Encryption: The Ciphertext Heist",
+    slidesUrl: "https://canva.link/saruhf9xry54ss6",
+    format: "Invited lecture",
+    date: "October 29, 2026 · 6:30 p.m.",
+    startDate: "2026-10-29",
+    venue: "University of Georgia — The Hack Pack",
+    location: "Athens, GA",
+    abstract: "What can you change about an encrypted message without knowing what it says? The Paillier cryptosystem gives us a concrete example: a calculation on ciphertexts can add their underlying plaintexts. Through examples of ciphertext malleability, chosen-ciphertext attacks, and reused randomness, we explore what confidentiality alone guarantees. A closing CTF challenge asks participants to change a simulated bank balance while it remains encrypted.",
+    prerequisites: "Basic programming, modular arithmetic, and introductory cryptography are helpful. No prior experience with homomorphic encryption is required.",
+  },
+  {
     title: "Zero-Knowledge Proofs: Art of Knowing Nothing",
-    format: "Talk",
+    format: "Invited lecture",
     date: "October 27, 2026 · 6:30 p.m.",
     startDate: "2026-10-27T18:30:00-04:00",
     venue: "University of Georgia — The Hack Pack",
@@ -11,17 +22,6 @@ export const academicTalks = [
     abstract: "How can you prove that you know a secret while keeping it private? Examples and a demonstration introduce completeness, soundness, and zero-knowledge. The talk closes with Google’s 2026 research on elliptic-curve cryptography and how the researchers used a zero-knowledge proof to validate their quantum resource estimates.",
     prerequisites: "No prior cryptography experience required. Basic familiarity with programming is helpful.",
     slidesUrl: "https://canva.link/d8mposraa96h3he",
-  },
-  {
-    title: "Homomorphic Encryption: The Ciphertext Heist",
-    slidesUrl: "https://canva.link/saruhf9xry54ss6",
-    format: "Talk",
-    date: "October 29, 2026",
-    startDate: "2026-10-29",
-    venue: "University of Georgia — The Hack Pack",
-    location: "Athens, GA",
-    abstract: "What can you change about an encrypted message without knowing what it says? The Paillier cryptosystem gives us a concrete example: a calculation on ciphertexts can add their underlying plaintexts. Through examples of ciphertext malleability, chosen-ciphertext attacks, and reused randomness, we explore what confidentiality alone guarantees. A closing CTF challenge asks participants to change a simulated bank balance while it remains encrypted.",
-    prerequisites: "Basic programming, modular arithmetic, and introductory cryptography are helpful. No prior experience with homomorphic encryption is required.",
   },
   {
     title: "Rational Solutions to Pythagorean Triples",
@@ -46,7 +46,20 @@ export const academicTalks = [
 // The two 2023 seminar citations in the CV refer to the named talks above.
 // Keep each presentation once, as confirmed by the portfolio owner.
 
+const noelo = {
+  org: "Noelo Lab, University of Georgia",
+  href: "https://noelo.org/",
+  date: "January 2026 — Present",
+  location: "Athens, GA",
+};
+
 export const researchExperience = [
+  {
+    ...noelo,
+    role: "Graduate Researcher",
+    description: "TBD.",
+    tags: ["#information-theory", "#type-theory", "#program-analysis", "#reverse-engineering"],
+  },
   {
     org: "Small Satellite Research Lab, University of Georgia",
     image: { src: "/media/ssrl.webp", alt: "", width: 320, height: 144 },
@@ -110,6 +123,12 @@ export const researchExperience = [
 
 export const workExperience = [
   {
+    ...noelo,
+    role: "Graduate Researcher",
+    description: "TBD.",
+    tags: ["#information-theory", "#type-theory", "#program-analysis", "#reverse-engineering"],
+  },
+  {
     org: "Athens Micro",
     role: "Solutions Engineer",
     date: "July 2026 — Present",
@@ -146,6 +165,14 @@ export const workExperience = [
 ];
 
 export const teachingExperience = [
+  {
+    org: "Isogeny-Based Cryptography Reading Group",
+    href: "/notes/isogeny-reading-group",
+    role: "Seminar Leader",
+    date: "September 2026 — March 2027",
+    description: "I led a two-semester seminar that begins with graduate-level algebra, commutative algebra, and algebraic geometry. We then work through Joseph H. Silverman’s The Arithmetic of Elliptic Curves and conclude with SIDH and SIKE PQC Breaks.",
+    tags: ["#isogenies", "#elliptic-curves", "#algebraic-geometry", "#cryptography"],
+  },
   {
     org: "University of Georgia — Mathematics Department",
     role: "Peer Learning Assistant",
@@ -192,9 +219,10 @@ export const languages = [
   { name: "Telugu", proficiency: "Native" },
 ];
 
-export type Course = { code: string; title: string; term: string; audited?: boolean };
+export type Course = { code: string; title: string; term: string; audited?: boolean; href?: string };
 
-export const coursework: Course[] = [
+// Group by degree program, including graduate-level math taken during the bachelor's degrees.
+const undergraduateCourses: Course[] = [
   {
     "code": "CSCI 1302",
     "title": "Software Development",
@@ -342,12 +370,10 @@ export const coursework: Course[] = [
     "code": "CSCI 4300",
     "title": "Web Programming",
     "term": "Spring 2026"
-  },
-  {
-    "code": "CSCI 6730",
-    "title": "Operating Systems",
-    "term": "Fall 2026"
-  },
+  }
+];
+
+const graduateCourses: Course[] = [
   {
     "code": "CSCI 6760",
     "title": "Computer Networks",
@@ -355,7 +381,7 @@ export const coursework: Course[] = [
   },
   {
     "code": "CSCI 6950",
-    "title": "Graduate Research",
+    "title": "Fully Homomorphic Encryption",
     "term": "Fall 2026"
   },
   {
@@ -367,5 +393,26 @@ export const coursework: Course[] = [
     "code": "CSCI 8960",
     "title": "Privacy Preserving Data Analysis / Machine Learning (Differential Privacy)",
     "term": "Fall 2026"
+  },
+  {
+    "code": "CSCI 6260",
+    "title": "Data Security and Privacy",
+    "term": "Spring 2027"
+  },
+  {
+    "code": "CSCI 6730",
+    "title": "Operating Systems",
+    "term": "Spring 2027"
+  },
+  {
+    "code": "CSCI 6950",
+    "title": "MITRE Embedded Security — Attack and Defense",
+    "term": "Spring 2027",
+    "href": "https://ectf.mitre.org/"
   }
+];
+
+export const coursework = [
+  { id: "graduate-coursework", title: "Graduate coursework", courses: graduateCourses },
+  { id: "undergraduate-coursework", title: "Undergraduate coursework", courses: undergraduateCourses },
 ];
