@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { competitions, ctftimeTeams, type Competition } from "@/lib/competitions";
 import { Icon } from "@/app/components/Icon";
 import { Reveal } from "@/app/components/Reveal";
@@ -73,6 +74,7 @@ export function CompetitiveHistory() {
         <div className="section-heading">
           <h2 id="competitions-title" className="section-title"><Icon name="trophy" />Competitive history</h2>
           <span className="section-count">{topFiveCount} in the top 5% · {highlightCount - topFiveCount} other highlights · {competitions.length} results · {years.at(-1)}–{years[0]}</span>
+          <Link href="/competitions">Explore statistics →</Link>
         </div>
         <div className="competition-links">
           <nav aria-label="Competition years">

@@ -2,6 +2,12 @@
 
 I started tracking releases with v4.8.0 and assigned earlier numbers retrospectively. The seven experiments in the [Research Lab launch](https://zyphensvc.com/blog/2026/12/18) each have their own entry, from v4.4.0 through v4.10.0.
 
+## v4.11.0 — Interactive competitive history
+
+2026-12-18
+
+Explore [competition results](https://zyphensvc.com/competitions) by year, field size, team and organizer country. Compare individual and team placements, browse notable finishes and search the full archive.
+
 ## v4.10.0 — Bootable x86 Kernel
 
 2026-12-18
