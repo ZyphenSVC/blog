@@ -8,7 +8,7 @@ import ThemeToggle from "@/app/components/ThemeToggle";
 
 const navigation = [
   ["Home", "/"], ["Blog", "/blog"], ["Notes", "/notes"],
-  ["Research", "/research"], ["Projects", "/projects"], ["Contact", "/contact"],
+  ["Research", "/research"], ["Lab", "/lab"], ["Projects", "/projects"], ["Contact", "/contact"],
 ];
 
 export default function Navbar() {

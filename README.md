@@ -18,6 +18,30 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 In development, the server watches blog posts and lecture notes and refreshes the browser when their generated content changes.
 
+## Site releases
+
+The footer reads the version from `package.json` and links to `/changelog`. The page is built from [CHANGELOG.md](CHANGELOG.md). Version tracking starts at `v4.8.0`. Earlier numbers describe milestones in the site's history.
+
+Run one release command for the change you are making. Supply a title and a short description for the public changelog.
+
+| Change | Command | Example |
+| --- | --- | --- |
+| Fix, styling, résumé update or other modification | `pnpm run release patch "Title" "Description"` | 4.8.0 → 4.8.1 |
+| New feature | `pnpm run release minor "Title" "Description"` | 4.8.1 → 4.9.0 |
+| Redesign or major rebuild | `pnpm run release major "Title" "Description"` | 4.9.0 → 5.0.0 |
+| Publish or edit a blog post | Skip the release command | No change |
+
+The nineteenth feature starts the next major version. For example, a minor bump from `4.18.7` produces `5.0.0`. Patch numbers have no rollover. Publishing a post alongside a feature adds no extra bump.
+
+The command updates `package.json` and prepends a dated entry to `CHANGELOG.md`. Use `https://zyphensvc.com/…` for links to this site so they work on GitHub and resolve locally in previews. After editing release notes by hand, run `pnpm run release build` to refresh the page. A normal build also does this and checks that the newest entry matches the package version.
+
+Review and stage the site changes alongside `package.json` and `CHANGELOG.md`. Sign the commit with `git commit -S`, then run `pnpm run release:tag` to sign the matching Git tag on that commit. To publish both together from the main branch, run the following commands.
+
+```bash
+version=$(node -p 'require("./package.json").version')
+git push --atomic origin main "v$version"
+```
+
 ## MurderKernel research links
 
 The Writing page and the homepage’s Recent writing section share a date-sorted feed. Entries labeled **MurderKernel Labs** open the original article on murderkernel.com. The MK repository’s **Sync portfolio research links** workflow maintains `content/murderkernel-articles.json` after publishing, including additions, revisions and removals. Personal posts continue to come from `content/posts/`.

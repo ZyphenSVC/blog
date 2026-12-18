@@ -1,0 +1,99 @@
+.route-panel .lab-controls { display: flex; flex-direction: column; gap: 1.1rem; }
+.street-select { font-size: .915rem; font-weight: 550; color: var(--title); }
+.street-select select {
+  display: block;
+  margin-top: .48rem;
+  width: 100%;
+  padding: .55rem .75rem;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font: 400 1rem/1.4 var(--font-sans);
+  border-radius: .35rem;
+  cursor: pointer;
+}
+.street-hint { font-size: .86rem; color: var(--muted); margin-top: -.55rem; }
+.route-panel .lab-result { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .4rem; }
+.route-clear { align-self: flex-start; font-size: .9rem; color: var(--gold); text-decoration: underline; text-underline-offset: .2rem; }
+.street-display {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--map-ground);
+  --map-ground: #11171b;
+  --map-walls: #202c32;
+  --map-park: #152f27;
+  --map-minor: #29363b;
+  --map-road: #354149;
+  --map-net: #667781;
+}
+[data-theme="light"] .street-display {
+  --map-ground: #f2f3f1;
+  --map-walls: #dde2e4;
+  --map-park: #d4e9d8;
+  --map-minor: #d0d8d9;
+  --map-road: #c5ced2;
+  --map-net: #94a4ac;
+}
+.street-map { position: relative; margin: auto 0; }
+.street-map svg { display: block; width: 100%; }
+.street-map text {
+  text-anchor: middle;
+  fill: var(--text);
+  stroke: var(--map-ground);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font: 500 16px var(--font-sans);
+  pointer-events: none;
+}
+.street-map .map-place { fill: var(--muted); font: 600 16px var(--font-mono); letter-spacing: .05em; }
+.street-map .map-marker { font: 800 24px var(--font-mono); fill: var(--bg); stroke: none; }
+.map-park { fill: var(--map-park); }
+.map-building { fill: var(--map-walls); }
+.map-minor { stroke: var(--map-minor); stroke-width: 2px; }
+.map-road { stroke: var(--map-road); stroke-width: 13px; }
+.map-network { stroke: var(--map-net); stroke-width: 5px; }
+.map-intersection, .map-closure { cursor: pointer; }
+.map-intersection:focus-visible, .map-closure:focus-visible { outline: none; }
+.map-intersection:is(:hover, :focus-visible) circle:first-of-type { stroke: var(--mint); stroke-width: 3; fill: var(--tint); }
+.map-closure { stroke: transparent; stroke-width: 52; }
+.map-closure:is(:hover, :focus-visible) { stroke: var(--gold); stroke-opacity: .3; }
+.street-map figcaption, .street-playback { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.street-map figcaption { background: var(--map-ground); padding: .5rem .85rem; font-size: .78rem; color: var(--muted); }
+.street-map figcaption a { text-decoration: underline; text-underline-offset: .18rem; }
+.street-playback { border-top: 1px solid var(--border); padding: 1rem 1.25rem; background: var(--surface); }
+.street-playback .lab-legend { font: 1rem var(--font-mono); gap: 1rem; }
+.street-steps { margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
+.street-steps button {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr auto;
+  align-items: center;
+  gap: .8rem;
+  width: 100%;
+  padding: .72rem .45rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.street-steps button span:first-child { color: var(--mint); text-align: center; font: 600 1.15rem var(--font-mono); }
+.street-steps button[data-return="true"] span:first-child { color: var(--violet); }
+.street-steps button span:last-child { color: var(--muted); font-family: var(--font-mono); }
+.street-steps small { color: var(--muted); font-size: .85rem; }
+.lab .street-steps button[aria-pressed="true"] { background: var(--tint); border-color: var(--mint); }
+@media (max-width: 980px) {
+  .street-steps small { display: block; }
+}
+@media (max-width: 760px) {
+  .route-panel .lab-controls { gap: .8rem; }
+  .route-panel .lab-result { padding-top: .5rem; }
+  .street-steps { grid-template-columns: 1fr; }
+  .street-playback { padding: .85rem; flex-wrap: wrap; }
+  .street-playback .lab-legend { gap: .65rem; font-size: .9rem; }
+}
+@media (max-width: 520px) {
+  .street-map text { font-size: 20px; }
+  .street-map .map-place { font-size: 18px; }
+  .street-map .map-intersection circle:last-of-type { stroke-width: 5; }
+  .street-map figcaption { font-size: .73rem; }
+}

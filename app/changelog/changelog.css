@@ -1,0 +1,50 @@
+.changelog { max-width: 54rem; }
+.changelog .page-heading { padding-bottom: 1.85rem; border-bottom: 1px solid var(--divider); }
+.release-list { --rail: 9rem; }
+.release-list > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  padding-bottom: 2.35rem;
+  scroll-margin-top: 2rem;
+}
+.release-list > li:last-child { padding-bottom: 0; }
+.release-list > li::before, .release-list > li::after {
+  content: "";
+  position: absolute;
+  left: var(--rail);
+  top: .8rem;
+}
+.release-list > li:not(:last-child)::before {
+  height: 100%;
+  border-left: 1px solid var(--divider);
+}
+.release-list > li::after {
+  width: .62rem;
+  height: .62rem;
+  transform: translate(calc(-50% + .5px), -50%);
+  border: 1px solid var(--muted);
+  background: var(--bg);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--bg);
+}
+.release-list > li[aria-current]::after, .release-list > li:target::after { background: var(--title); border-color: var(--title); }
+.release-meta { font: 1rem/1.55 var(--font-mono); }
+.release-meta a { font-size: 1.1rem; font-weight: 650; }
+.release-meta time { display: block; color: var(--muted); }
+.changelog article { padding-left: 2rem; }
+.changelog h2 { display: inline; vertical-align: middle; }
+.release-current { display: inline-block; margin-left: .8rem; vertical-align: middle; font: .85rem var(--font-mono); color: var(--muted); border: 1px solid var(--border); border-radius: .3rem; padding: .2rem .45rem; }
+.release-copy { margin-top: .45rem; }
+.release-copy a { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--muted); }
+.release-copy a:hover { text-decoration-color: currentColor; }
+.release-copy p + p { margin-top: .7rem; }
+@media (max-width: 640px) {
+  .release-list { --rail: .35rem; }
+  .release-list > li { display: block; padding-left: 1.8rem; padding-bottom: 1.9rem; }
+  .release-meta { display: flex; align-items: baseline; gap: 0 .9rem; flex-wrap: wrap; margin-bottom: .35rem; }
+  .release-list > li[aria-current] .release-meta { padding-right: 4.5rem; }
+  .release-current { position: absolute; top: .15rem; right: 0; }
+  .changelog article { padding-left: 0; }
+  .changelog h2 { font-size: 1.18rem; }
+}

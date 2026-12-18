@@ -13,6 +13,8 @@ I used a deliberately small task with two numbers as input. I’ll introduce the
 
 # Building My First Encrypted Inference Benchmark
 
+**Explore the [CKKS inference benchmark](/lab).** Change the scale and input distance, then [compare both circuits](/lab#results) on the same encrypted inputs.
+
 ## 1. Make a prediction by hand
 
 Here is the entire task. Take two numbers, $x$ and $y$, add them, and say yes if the absolute value of that sum is at least $0.5$. Say no otherwise. Both $(0.2,0.4)$ and $(-0.2,-0.4)$ get a yes because the sums have magnitude $0.6$. The pair $(0.2,-0.2)$ gets a no because the numbers cancel. For $(0.2,-0.4)$, the sum is $-0.2$, so the answer is no.

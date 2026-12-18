@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { Icon } from "@/app/components/Icon";
+import site from "@/package.json";
 
 export default function Footer() {
   return (
@@ -8,7 +10,12 @@ export default function Footer() {
         <a href="https://linkedin.com/in/svedantam"><Icon name="linkedin" />LinkedIn</a>
         <a href="mailto:svedantam@zyphensvc.com"><Icon name="mail" />Email</a>
       </div>
-      <p>Copyright © {new Date().getFullYear()} Sriaditya Vedantam. Site source on <a href="https://github.com/ZyphenSVC/blog">GitHub</a>.</p>
+      <div className="footer-meta">
+        <p>© {new Date().getFullYear()} Sriaditya Vedantam <a href="https://github.com/ZyphenSVC/blog">Site source</a></p>
+        <Link href="/changelog" className="footer-version" title="View changelog">
+          <span className="sr-only">Site changelog, version </span>v{site.version}
+        </Link>
+      </div>
     </footer>
   );
 }

@@ -264,6 +264,13 @@ a.detail-card:hover h2 { color: var(--accent); }
 .section-count { color: var(--muted); font-size: .9rem; }
 .site-footer { padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--divider); color: var(--muted); font-size: .95rem; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: .75rem; }
+.footer-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.footer-meta p a { margin-left: .8rem; }
+.footer-version { font: 1rem var(--font-mono); padding-block: .4rem; white-space: nowrap; }
+@media (max-width: 440px) {
+  .footer-meta p a { display: block; margin: .35rem 0 0; width: fit-content; }
+  .footer-links { gap: 1rem; }
+}
 .icon { display: inline-block; flex-shrink: 0; vertical-align: middle; }
 .icon-heading, .section-title { display: inline-flex; align-items: center; gap: .6rem; }
 .section-title { position: relative; width: fit-content; }

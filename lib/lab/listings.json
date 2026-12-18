@@ -1,0 +1,62 @@
+{
+  "days": {
+    "source": "int days(int weeks) {\n    int perWeek = 7;\n    return weeks * perWeek;\n}",
+    "inputs": [0, 1, 3, 4, 52],
+    "outputs": [0, 7, 21, 28, 364],
+    "O0": {
+      "outputs": [0, 7, 21, 28, 364],
+      "assembly": "push rbp\nmov rbp, rsp\nmov dword ptr [rbp - 0x4], edi\nmov dword ptr [rbp - 0x8], 0x7\nmov eax, dword ptr [rbp - 0x4]\nimul eax, dword ptr [rbp - 0x8]\npop rbp\nret",
+      "kuna": "int days(int a0)\n{\n  return a0 * 7;\n}"
+    },
+    "O2": {
+      "outputs": [0, 7, 21, 28, 364],
+      "assembly": "lea eax, [8*rdi]\nsub eax, edi\nret",
+      "kuna": "int days(int a0)\n{\n  return a0 * 7;\n}"
+    }
+  },
+  "cap": {
+    "source": "int cap(int volume) {\n    if (volume > 100) {\n        return 100;\n    }\n    return volume;\n}",
+    "inputs": [0, 42, 99, 100, 101, 120],
+    "outputs": [0, 42, 99, 100, 100, 100],
+    "O0": {
+      "outputs": [0, 42, 99, 100, 100, 100],
+      "assembly": "push rbp\nmov rbp, rsp\nmov dword ptr [rbp - 0x8], edi\ncmp dword ptr [rbp - 0x8], 0x64\njle 0x201136\nmov dword ptr [rbp - 0x4], 0x64\njmp 0x20113c\nmov eax, dword ptr [rbp - 0x8]\nmov dword ptr [rbp - 0x4], eax\nmov eax, dword ptr [rbp - 0x4]\npop rbp\nret",
+      "kuna": "int cap(int a0) // ternary\n{\n  int v1; // eax | edi | stack - 0x10 | stack - 0xc\n\n  v1 = (0x65 <= a0) ? 100 : a0; // branch-flip\n  return v1;\n}"
+    },
+    "O2": {
+      "outputs": [0, 42, 99, 100, 100, 100],
+      "assembly": "cmp edi, 0x64\nmov eax, 0x64\ncmovl eax, edi\nret",
+      "kuna": "int cap(int a0) // early-return\n{\n  if (100 <= a0)\n    return 100;\n  return a0;\n}"
+    }
+  },
+  "even": {
+    "source": "typedef unsigned Count;\n\nint even(Count items) {\n    return items % 2 == 0;\n}",
+    "inputs": [0, 1, 2, 17, 42, 63],
+    "outputs": [1, 0, 1, 0, 1, 0],
+    "O0": {
+      "outputs": [1, 0, 1, 0, 1, 0],
+      "assembly": "push rbp\nmov rbp, rsp\nmov dword ptr [rbp - 0x4], edi\nmov eax, dword ptr [rbp - 0x4]\nand eax, 0x1\ncmp eax, 0x0\nsete al\nand al, 0x1\nmovzx eax, al\npop rbp\nret",
+      "kuna": "bool even(unsigned int a0)\n{\n  return (a0 & 1) == 0;\n}"
+    },
+    "O2": {
+      "outputs": [1, 0, 1, 0, 1, 0],
+      "assembly": "mov eax, edi\nnot eax\nand eax, 0x1\nret",
+      "kuna": "unsigned int even(unsigned int a0)\n{\n  return ~a0 & 1;\n}"
+    }
+  },
+  "total": {
+    "source": "unsigned total(unsigned n) {\n    unsigned sum = 0;\n    for (unsigned i = 0; i < n; i++) {\n        sum += i;\n    }\n    return sum;\n}",
+    "inputs": [0, 1, 2, 5, 10, 100],
+    "outputs": [0, 0, 1, 10, 45, 4950],
+    "O0": {
+      "outputs": [0, 0, 1, 10, 45, 4950],
+      "assembly": "push rbp\nmov rbp, rsp\nmov dword ptr [rbp - 0x4], edi\nmov dword ptr [rbp - 0x8], 0x0\nmov dword ptr [rbp - 0xc], 0x0\nmov eax, dword ptr [rbp - 0xc]\ncmp eax, dword ptr [rbp - 0x4]\njae 0x201151\nmov eax, dword ptr [rbp - 0xc]\nadd eax, dword ptr [rbp - 0x8]\nmov dword ptr [rbp - 0x8], eax\nmov eax, dword ptr [rbp - 0xc]\nadd eax, 0x1\nmov dword ptr [rbp - 0xc], eax\njmp 0x201135\nmov eax, dword ptr [rbp - 0x8]\npop rbp\nret",
+      "kuna": "int total(unsigned int a0)\n{\n  unsigned int v1; // eax | stack - 0x14\n  int v2; // eax | stack - 0x10\n\n  v2 = 0;\n  for (v1 = 0; v1 < a0; v1 = v1 + 1) {\n    v2 = v1 + v2;\n  }\n  return v2;\n}"
+    },
+    "O2": {
+      "outputs": [0, 0, 1, 10, 45, 4950],
+      "assembly": "test edi, edi\nje 0x201137\nlea eax, [rdi - 0x1]\nlea ecx, [rdi - 0x2]\nimul rcx, rax\nshr rcx\nlea eax, [rdi + rcx]\ndec eax\nret\nxor eax, eax\nret",
+      "kuna": "int total(int a0)\n{\n  if (a0)\n    return a0 + (int)((unsigned long)(unsigned int)(a0 - 2) * (unsigned int)(a0 - 1) >> 1) + -1;\n  return 0;\n}"
+    }
+  }
+}

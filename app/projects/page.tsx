@@ -2,6 +2,47 @@ import Link from "next/link";
 
 const projects = [
   {
+    title: "SecureOps",
+    type: "Backend / Application Security",
+    status: "Proof of concept",
+    description:
+      "Follow a request through a Go API. Change the caller’s roles to see how PostgreSQL permissions control access to user records and audit logs.",
+    stack: ["Go", "PostgreSQL", "Docker Compose", "JWT", "RBAC"],
+    href: "/lab/secureops",
+    linkLabel: "Trace a request",
+    source: "https://github.com/ZyphenSVC/SecureOps",
+  },
+  {
+    title: "EulerNav",
+    type: "Algorithms / Maps",
+    status: "Interactive demo",
+    description:
+      "Plan a walk through downtown Athens using OpenStreetMap data. This browser version of my Java project compares shortest paths with loops that never retrace a street segment.",
+    stack: ["Java", "TypeScript", "Graph theory", "OpenStreetMap"],
+    href: "/lab/eulernav",
+    linkLabel: "Try EulerNav",
+  },
+  {
+    title: "CKKS Inference Benchmark",
+    type: "Applied Cryptography",
+    status: "Published results",
+    description:
+      "Compare encrypted predictions with plaintext predictions for the same classifier. Explore the effects of precision, input distance and circuit depth across 15,360 measured scores.",
+    stack: ["OpenFHE", "CKKS", "Encrypted inference"],
+    href: "/lab",
+    linkLabel: "Explore the benchmark",
+  },
+  {
+    title: "Bootable x86 Kernel",
+    type: "Operating Systems",
+    status: "Learning project",
+    description:
+      "Follow my first 32-bit kernel from a bootable ISO to its first line of text. Step through the GRUB handoff, inspect the memory layout and try a VGA write.",
+    stack: ["C++", "x86 assembly", "GRUB", "QEMU"],
+    href: "/lab/kernel",
+    linkLabel: "Step through boot",
+  },
+  {
     title: "MurderKernel Labs",
     type: "Independent Research",
     status: "Active",
@@ -18,15 +59,6 @@ const projects = [
       "A static-first technical publication platform built with Next.js and Cloudflare Pages for research writing, math notes, projects, and personal technical documentation.",
     stack: ["Next.js", "TypeScript", "Tailwind", "Cloudflare Pages"],
     href: "/blog",
-  },
-  {
-    title: "SecureOps",
-    type: "Backend / Application Security",
-    status: "Proof of Concept",
-    description:
-      "A Dockerized Go/PostgreSQL backend for a secure internal operations platform, implementing JWT authentication, bcrypt password hashing, RBAC permission checks, protected admin APIs, database migrations, and audit logging.",
-    stack: ["Go", "PostgreSQL", "Docker Compose", "JWT", "bcrypt", "RBAC"],
-    href: "https://github.com/ZyphenSVC/SecureOps",
   },
   {
     title: "Orchard",
@@ -64,16 +96,6 @@ const projects = [
     stack: ["Python", "SageMath", "ECC", "PQC", "Cryptography"],
     href: "/research",
   },
-  {
-    title: "EulerNav",
-    type: "Algorithms / Java",
-    status: "Archived",
-    description:
-      "A Java app for planning walks on street maps. It uses Dijkstra’s algorithm to find shortest paths and Eulerian circuits to model loops that cover each street segment once.",
-    stack: ["Java", "Graph Theory", "Dijkstra", "Eulerian Circuits", "OpenStreetMap"],
-    href: "/blog/2022/04/24/applied-combinatorics/10/26",
-    linkLabel: "Read project notes",
-  },
 ];
 
 export default function ProjectsPage() {
@@ -90,7 +112,10 @@ export default function ProjectsPage() {
             <h2>{project.title}</h2>
             <p>{project.description}</p>
             <div className="tags">{project.stack.map((item) => <span key={item}>#{item.toLowerCase().replaceAll(" ", "-")}</span>)}</div>
-            <Link href={project.href} className="card-link">{project.linkLabel ?? "View project"} →</Link>
+            <div className="flex flex-wrap gap-x-6">
+              <Link href={project.href} className="card-link">{project.linkLabel ?? "View project"} →</Link>
+              {project.source && <a className="card-link" href={project.source}>Source ↗</a>}
+            </div>
           </article>
         ))}
       </div>

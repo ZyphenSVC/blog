@@ -1,0 +1,40 @@
+---
+title: "Introducing the Research Lab"
+date: "2026-12-18"
+description: "Seven experiments you can try in your browser, starting with a walk through downtown Athens and a follow-up I owe you from 2022."
+tags: ["lab", "cryptography", "decompilation", "graph theory"]
+---
+
+In April 2022, my friend Eric asked me to help write a program that could plan a walk without taking you down the same street twice. I spent most of [that first post](/blog/2022/04/24/applied-combinatorics/10/26) trying to figure out how to turn a street map into a graph. I ended it with a promise.
+
+> I will keep you updated in blogs.
+
+To be honest... I got busy and moved on with life without ever making it public or live. And my forsaken past soul did not utilize git as much as he should have, my source is left in the PC from then, likely gone to the world. Well... four years later, [here’s the map](/lab/eulernav).
+
+EulerNav is one of seven experiments in the new [Research Lab](/lab). I built the Lab so you can take an example from something I’ve written, change one thing, and see whether your intuition holds up.
+
+## How much farther would you walk?
+
+Open [EulerNav](/lab/eulernav) and leave the markers where they are. You’re starting at College and Broad in downtown Athens, heading to Lumpkin and Hancock. Choose **Shortest path** and you’ll see a 425-meter walk.
+
+If you turn around and retrace your steps, that’s 850 meters round trip. How much farther would you have to walk to get home without repeating a single block?
+
+Switch to **Loop**. The trip comes out to 864 meters. For **14 extra meters**, you get an entirely different walk back.
+
+Now select **Closures** and close the first block of College Avenue, between Broad and Clayton. Before you switch back to **Shortest path**, see if you can guess which half of your old loop becomes the quickest way there.
+
+## Six more experiments to try
+
+**[Encrypted inference](/lab)** grew out of [my first CKKS benchmark](/blog/2026/11/25). On inputs deliberately chosen close to the decision boundary, the encrypted and plaintext predictions disagreed 74 times out of 160. Change the scale from 40 to 50 bits and the count drops to zero. Keep it at 50 bits and move even closer to the boundary, from $2^{-26}$ to $2^{-34}$. How many disagreements come back?
+
+**[Decompilation explorer](/lab/decompilation)** puts the C I wrote alongside Clang’s assembly and the C that Kuna recovered. Pick **Running sum** and switch from `-O0` to `-O2`. The loop disappears. For an input of 10, both versions still return 45. Can you find the sum of the integers from 0 through 9 in the optimized version?
+
+**[Elliptic curve playground](/lab/elliptic-curves)** starts with $P = (6,3)$ over the field of 17 elements. Try **Double P**, then **Set Q = −P**. In both cases the two points have the same $x$-coordinate. Why does one addition give you $(3,1)$ and the other the point at infinity?
+
+**[Zero-knowledge playground](/lab/zk-playground)** lets you play both sides of a graph coloring proof. Choose **One conflict** and commit the colors. Challenge the edge between A and B, then verify the opening. That round passes. Commit again and challenge A and G. What did the first check actually tell you?
+
+**[SecureOps](/lab/secureops)** starts with an auditor who has a valid token. Try to list users, then switch to the audit log. Why does the same caller get two different responses?
+
+**[Bootable x86 Kernel](/lab/kernel)** lets you retrace my first boot in QEMU. Pick **Missing i386-pc** to see where I got stuck. Once the kernel prints its greeting, try moving a character down one row on the VGA display. How many bytes did its address change by?
+
+If there’s an example from another post you’d like to play with, [let me know](/contact)!

@@ -1,0 +1,33 @@
+.access-panel input { accent-color: var(--mint); width: 1rem; height: 1rem; flex-shrink: 0; }
+.access-panel label { display: flex; align-items: center; gap: .75rem; cursor: pointer; font-size: .92rem; }
+.access-roles { margin-top: 1.45rem; min-width: 0; }
+.access-roles legend { color: var(--title); font-weight: 550; font-size: .915rem; }
+.access-roles label { margin-top: .6rem; border: 1px solid var(--border); border-radius: .4rem; padding: .7rem .8rem; }
+.access-roles label:has(:checked) { background: var(--tint); border-color: var(--mint); color: var(--mint); }
+.access-roles small { display: block; font: .9rem/1.3 var(--font-mono); color: var(--muted); overflow-wrap: anywhere; }
+.access-outage { margin-top: 1rem; padding: .35rem 0; }
+.access-trace { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(1rem, 2.6vw, 2rem); background: var(--inset); }
+.access-request { font: 550 1.18rem var(--font-mono); color: var(--title); }
+.access-request span { color: var(--mint); margin-right: .2rem; }
+.access-trace ol { margin: 1.45rem 0; }
+.access-trace li { display: flex; gap: 1rem; position: relative; line-height: 1.45; }
+.access-trace li:not(:last-child) { padding-bottom: 1.15rem; }
+.access-trace li:not(:last-child)::before { content: ""; position: absolute; left: .85rem; top: 1.7rem; bottom: 0; border-left: 1px solid var(--border); }
+.access-node { flex: none; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 1px solid currentColor; color: var(--mint); font-size: .94rem; }
+.access-trace strong { color: var(--title); font-weight: 560; }
+.access-trace p, .access-trace [data-state="skip"] :is(strong,.access-node) { color: var(--muted); }
+.access-trace p { margin-top: .18rem; font-size: .9rem; overflow-wrap: anywhere; }
+.access-verdict { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.05rem; border-top: 1px solid var(--border); }
+.access-verdict strong { font: 600 1.35rem var(--font-mono); }
+.access-history { margin-top: 1rem; }
+.access-history li { display: grid; grid-template-columns: 2.8rem 1fr 1fr 1fr; gap: .35rem; align-items: baseline; padding-block: .75rem; border-bottom: 1px solid var(--divider); }
+.access-history li span:first-child { color: var(--muted); font-family: var(--font-mono); }
+.access-history li strong { text-align: right; font: 600 1.06rem var(--font-mono); }
+.access-trace [data-state="stop"] .access-node, .lab [data-allowed="false"] { color: var(--gold); }
+.lab [data-allowed="true"] { color: var(--mint); }
+.access-schema { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1.25rem 0 2rem; font: 1rem/1.5 var(--font-mono); color: var(--mint); }
+.access-schema li:not(:last-child)::after { content: "→"; margin-left: .5rem; color: var(--muted); }
+@media (max-width: 760px) {
+  .access-history li { grid-template-columns: 2rem 1fr; }
+  .access-history li code, .access-history li strong { grid-column: 2; text-align: left; }
+}

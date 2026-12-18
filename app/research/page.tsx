@@ -47,7 +47,10 @@ export default function ResearchPage() {
         </div>
       </section>
       <section className="page-section">
-        <div className="section-heading"><h2>Active projects.</h2></div>
+        <div className="section-heading">
+          <h2>Active projects.</h2>
+          <Link href="/lab">Explore the lab →</Link>
+        </div>
         <div className="card-list">
           {[
             {
